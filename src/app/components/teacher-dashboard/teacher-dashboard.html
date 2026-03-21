@@ -1,0 +1,422 @@
+<app-navbar></app-navbar>
+
+<div class="tch-root">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="tch-sidebar">
+    <div class="tch-sidebar-brand">
+      <div class="tch-brand-icon">
+        <svg width="20" height="20" viewBox="0 0 36 36" fill="none">
+          <path d="M10 18C10 13.58 13.58 10 18 10C20.21 10 22.21 10.89 23.66 12.34L20.83 15.17C20.04 14.38 18.56 13.83 18 13.83C15.68 13.83 13.83 15.68 13.83 18C13.83 20.32 15.68 22.17 18 22.17C20.04 22.17 21.42 21.05 21.83 19.5H18V15.83H25.83C25.94 16.37 26 16.93 26 17.5C26 22.19 22.19 26 18 26C13.58 26 10 22.42 10 18Z" fill="#1a73e8"/>
+        </svg>
+      </div>
+      <span>AcadZone</span>
+    </div>
+
+    <nav class="tch-sidebar-nav">
+      <button class="tch-nav-item" [class.active]="currentView === 'dashboard'" (click)="setView('dashboard')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </button>
+
+      <div class="tch-nav-label">Manage</div>
+
+      <button class="tch-nav-item" [class.active]="currentView === 'add-exam'" (click)="setView('add-exam')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          <line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/>
+        </svg>
+        Schedule Exam
+      </button>
+
+      <button class="tch-nav-item" [class.active]="currentView === 'attendance'" (click)="setView('attendance')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <polyline points="17 11 19 13 23 9"/>
+        </svg>
+        Mark Attendance
+      </button>
+
+      <button class="tch-nav-item" [class.active]="currentView === 'exams-list'" (click)="setView('exams-list')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        My Exams
+      </button>
+
+      <div class="tch-nav-label">Library</div>
+
+      <button class="tch-nav-item" [class.active]="currentView === 'upload-book'" (click)="setView('upload-book')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <line x1="12" y1="8" x2="12" y2="13"/><line x1="10" y1="10" x2="14" y2="10"/>
+        </svg>
+        Upload Book
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main class="tch-main">
+
+    <!-- ── DASHBOARD VIEW ── -->
+    @if (currentView === 'dashboard') {
+      <div class="tch-view">
+        <div class="tch-view-header">
+          <div>
+            <h1>Teacher Dashboard</h1>
+            <p>Manage exams, attendance and library resources.</p>
+          </div>
+          <div class="tch-avatar">T</div>
+        </div>
+
+        <div class="tch-stats-row">
+          <div class="tch-stat stat-blue">
+            <div class="tch-stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="tch-stat-val">{{ exams.length }}</div>
+              <div class="tch-stat-lbl">Scheduled Exams</div>
+            </div>
+          </div>
+          <div class="tch-stat stat-amber">
+            <div class="tch-stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="tch-stat-val">{{ books.length }}</div>
+              <div class="tch-stat-lbl">Books Uploaded</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="tch-section-title">Quick Actions</h2>
+        <div class="tch-nav-grid">
+
+          <button class="tch-nav-card tch-nc-blue" (click)="setView('add-exam')">
+            <div class="tch-nc-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                <line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/>
+              </svg>
+            </div>
+            <div class="tch-nc-text"><h3>Schedule Exam</h3><p>Create a new exam for a student</p></div>
+            <svg class="tch-nc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <button class="tch-nav-card tch-nc-green" (click)="setView('attendance')">
+            <div class="tch-nc-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <polyline points="17 11 19 13 23 9"/>
+              </svg>
+            </div>
+            <div class="tch-nc-text"><h3>Mark Attendance</h3><p>Record student attendance for today</p></div>
+            <svg class="tch-nc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <button class="tch-nav-card tch-nc-violet" (click)="setView('exams-list')">
+            <div class="tch-nc-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div class="tch-nc-text"><h3>My Exams</h3><p>View all your scheduled exams</p></div>
+            <svg class="tch-nc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <button class="tch-nav-card tch-nc-amber" (click)="setView('upload-book')">
+            <div class="tch-nc-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div class="tch-nc-text"><h3>Upload Book</h3><p>Add a new book to the eLibrary</p></div>
+            <svg class="tch-nc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+        </div>
+      </div>
+    }
+
+    <!-- ── SCHEDULE EXAM VIEW ── -->
+    @if (currentView === 'add-exam') {
+      <div class="tch-view">
+        <div class="tch-view-header">
+          <button class="tch-back-btn" (click)="setView('dashboard')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <div><h1>Schedule an Exam</h1><p>Create a new exam for a student</p></div>
+        </div>
+        <div class="tch-form-layout">
+          <div class="tch-card">
+            @if (examSuccess) {
+              <div class="tch-toast tch-toast-success">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Exam scheduled successfully!
+              </div>
+            }
+            @if (examError) {
+              <div class="tch-toast tch-toast-error">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                {{ examErrorMsg }}
+              </div>
+            }
+            <form (ngSubmit)="addExam()" autocomplete="off">
+              <div class="tch-field-group">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+                  <input type="text" class="tch-field-input" [(ngModel)]="newExam.subject" name="e_sub" id="e_sub" placeholder=" " required />
+                  <label class="tch-field-label" for="e_sub">Subject (e.g., Math)</label>
+                </div>
+              </div>
+              <div class="tch-field-group">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>
+                  <input type="text" class="tch-field-input" [(ngModel)]="newExam.title" name="e_title" id="e_title" placeholder=" " required />
+                  <label class="tch-field-label" for="e_title">Exam Title (e.g., Midterm)</label>
+                </div>
+              </div>
+              <div class="tch-field-group">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                  <input type="date" class="tch-field-input tch-date-input" [(ngModel)]="newExam.examDate" name="e_date" id="e_date" placeholder=" " required />
+                  <label class="tch-field-label tch-date-label" for="e_date">Exam Date</label>
+                </div>
+              </div>
+              <div class="tch-two-col">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+                  <input type="number" class="tch-field-input" [(ngModel)]="newExam.totalMarks" name="e_marks" id="e_marks" placeholder=" " required />
+                  <label class="tch-field-label" for="e_marks">Total Marks</label>
+                </div>
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <input type="number" class="tch-field-input" [(ngModel)]="newExam.studentId" name="e_studentId" id="e_studentId" placeholder=" " required />
+                  <label class="tch-field-label" for="e_studentId">Student ID</label>
+                </div>
+              </div>
+              <div class="tch-form-actions">
+                <button type="button" class="tch-btn-outline" (click)="setView('dashboard')">Cancel</button>
+                <button type="submit" class="tch-btn-primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Schedule Exam
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="tch-info-panel">
+            <div class="tch-info-card">
+              <div class="tch-info-icon tch-ic-blue"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+              <div><h4>Student ID</h4><p>Make sure the Student ID exists in the system before scheduling.</p></div>
+            </div>
+            <div class="tch-info-card">
+              <div class="tch-info-icon tch-ic-amber"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div><h4>Exam Date</h4><p>Select a future date for the exam to be valid.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ── MARK ATTENDANCE VIEW ── -->
+    @if (currentView === 'attendance') {
+      <div class="tch-view">
+        <div class="tch-view-header">
+          <button class="tch-back-btn" (click)="setView('dashboard')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <div><h1>Mark Attendance</h1><p>Record student attendance for a specific date</p></div>
+        </div>
+        <div class="tch-form-layout">
+          <div class="tch-card">
+            @if (attendanceSuccess) {
+              <div class="tch-toast tch-toast-success">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Attendance marked successfully!
+              </div>
+            }
+            @if (attendanceError) {
+              <div class="tch-toast tch-toast-error">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                {{ attendanceErrorMsg }}
+              </div>
+            }
+            <form (ngSubmit)="markAttendance()" autocomplete="off">
+              <div class="tch-field-group">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <input type="number" class="tch-field-input" [(ngModel)]="newAttendance.studentId" name="a_studentId" id="a_studentId" placeholder=" " required />
+                  <label class="tch-field-label" for="a_studentId">Student ID</label>
+                </div>
+              </div>
+              <div class="tch-field-group">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                  <input type="date" class="tch-field-input tch-date-input" [(ngModel)]="newAttendance.date" name="a_date" id="a_date" placeholder=" " required />
+                  <label class="tch-field-label tch-date-label" for="a_date">Date</label>
+                </div>
+              </div>
+              <div class="tch-field-group">
+                <label class="tch-checkbox-wrap">
+                  <input type="checkbox" [(ngModel)]="newAttendance.present" name="a_present" />
+                  <span>Student is Present</span>
+                </label>
+              </div>
+              <div class="tch-form-actions">
+                <button type="button" class="tch-btn-outline" (click)="setView('dashboard')">Cancel</button>
+                <button type="submit" class="tch-btn-primary tch-btn-green">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Submit Attendance
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="tch-info-panel">
+            <div class="tch-info-card">
+              <div class="tch-info-icon tch-ic-green"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+              <div><h4>Present by Default</h4><p>Checkbox is checked by default. Uncheck if student is absent.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ── MY EXAMS LIST VIEW ── -->
+    @if (currentView === 'exams-list') {
+      <div class="tch-view">
+        <div class="tch-view-header">
+          <button class="tch-back-btn" (click)="setView('dashboard')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <div><h1>My Scheduled Exams</h1><p>{{ exams.length }} exam(s) created</p></div>
+          <button class="tch-btn-primary" style="margin-left:auto;" (click)="setView('add-exam')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Schedule Exam
+          </button>
+        </div>
+        <div class="tch-card tch-table-card">
+          <table class="tch-table">
+            <thead>
+              <tr><th>ID</th><th>Subject</th><th>Title</th><th>Date</th><th>Student ID</th></tr>
+            </thead>
+            <tbody>
+              @for (exam of exams; track exam.id) {
+                <tr>
+                  <td class="tch-td-muted">#{{ exam.id }}</td>
+                  <td><span class="tch-chip tch-chip-blue">{{ exam.subject }}</span></td>
+                  <td class="tch-td-bold">{{ exam.title }}</td>
+                  <td><div class="tch-date-cell"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>{{ exam.examDate }}</div></td>
+                  <td><code class="tch-code">{{ exam.student?.id }}</code></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="5"><div class="tch-empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><p>No exams scheduled yet.</p></div></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- ── UPLOAD BOOK VIEW ── -->
+    @if (currentView === 'upload-book') {
+      <div class="tch-view">
+        <div class="tch-view-header">
+          <button class="tch-back-btn" (click)="setView('dashboard')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <div><h1>Upload a Book</h1><p>Add a new book to the eLibrary</p></div>
+        </div>
+        <div class="tch-form-layout">
+          <div class="tch-card">
+            @if (bookSuccess) {
+              <div class="tch-toast tch-toast-success">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Book uploaded successfully!
+              </div>
+            }
+            @if (bookError) {
+              <div class="tch-toast tch-toast-error">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                {{ bookErrorMsg }}
+              </div>
+            }
+            <form (ngSubmit)="addBook()" autocomplete="off">
+              <div class="tch-field-group">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                  <input type="text" class="tch-field-input" [(ngModel)]="newBook.title" name="b_title" id="b_title" placeholder=" " required />
+                  <label class="tch-field-label" for="b_title">Book Title</label>
+                </div>
+              </div>
+              <div class="tch-field-group">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <input type="text" class="tch-field-input" [(ngModel)]="newBook.author" name="b_author" id="b_author" placeholder=" " required />
+                  <label class="tch-field-label" for="b_author">Author</label>
+                </div>
+              </div>
+              <div class="tch-field-group">
+                <div class="tch-field-wrap">
+                  <span class="tch-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+                  <input type="text" class="tch-field-input" [(ngModel)]="newBook.url" name="b_url" id="b_url" placeholder=" " required />
+                  <label class="tch-field-label" for="b_url">Book URL</label>
+                </div>
+              </div>
+              <div class="tch-form-actions">
+                <button type="button" class="tch-btn-outline" (click)="setView('dashboard')">Cancel</button>
+                <button type="submit" class="tch-btn-primary tch-btn-amber">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Upload Book
+                </button>
+              </div>
+            </form>
+
+            <!-- Books list inside same card -->
+            @if (books.length > 0) {
+              <div style="margin-top: 24px; border-top: 1px solid #f1f3f4; padding-top: 20px;">
+                <p style="font-size:12px; font-weight:600; color:#5f6368; text-transform:uppercase; letter-spacing:.7px; margin-bottom:12px;">Uploaded Books ({{ books.length }})</p>
+                <table class="tch-table">
+                  <thead><tr><th>#</th><th>Title</th><th>Author</th><th>Link</th></tr></thead>
+                  <tbody>
+                    @for (book of books; track book.id; let i = $index) {
+                      <tr>
+                        <td class="tch-td-muted">{{ i + 1 }}</td>
+                        <td><div class="tch-book-cell"><div class="tch-book-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>{{ book.title }}</div></td>
+                        <td class="tch-td-muted">{{ book.author }}</td>
+                        <td><a [href]="book.url" target="_blank" class="tch-btn-view"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>View</a></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </div>
+          <div class="tch-info-panel">
+            <div class="tch-info-card">
+              <div class="tch-info-icon tch-ic-amber"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+              <div><h4>Book URL</h4><p>Use a direct PDF link or Google Drive shareable link.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+  </main>
+</div>

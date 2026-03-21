@@ -1,0 +1,53 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Professional Midnight Theme */
+body {
+  background-color: #0f172a; /* Deep Navy/Black */
+  color: #f1f5f9; /* Off-white text */
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* Card Styling */
+.card {
+  background-color: #1e293b !important; /* Lighter dark for cards */
+  border: 1px solid #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+.card-header {
+  background-color: #1e293b !important;
+  border-bottom: 1px solid #334155 !important;
+  font-weight: 600;
+}
+
+/* Inputs */
+.form-control {
+  background-color: #0f172a !important;
+  border: 1px solid #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+.form-control:focus {
+  background-color: #1e293b !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25) !important;
+}
+
+/* Tables */
+.table {
+  color: #cbd5e1 !important;
+}
+
+.table-light {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Buttons */
+.btn-primary { background-color: #2563eb; border: none; }
+.btn-success { background-color: #059669; border: none; }
+.btn-info { background-color: #0891b2; border: none; }

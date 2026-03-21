@@ -1,0 +1,339 @@
+<app-navbar></app-navbar>
+
+<div class="std-root">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="std-sidebar">
+    <div class="std-sidebar-brand">
+      <div class="std-brand-icon">
+        <svg width="20" height="20" viewBox="0 0 36 36" fill="none">
+          <path d="M10 18C10 13.58 13.58 10 18 10C20.21 10 22.21 10.89 23.66 12.34L20.83 15.17C20.04 14.38 18.56 13.83 18 13.83C15.68 13.83 13.83 15.68 13.83 18C13.83 20.32 15.68 22.17 18 22.17C20.04 22.17 21.42 21.05 21.83 19.5H18V15.83H25.83C25.94 16.37 26 16.93 26 17.5C26 22.19 22.19 26 18 26C13.58 26 10 22.42 10 18Z" fill="#1a73e8"/>
+        </svg>
+      </div>
+      <span>AcadZone</span>
+    </div>
+
+    <nav class="std-sidebar-nav">
+      <button class="std-nav-item" [class.active]="currentView === 'dashboard'" (click)="setView('dashboard')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </button>
+
+      <div class="std-nav-label">Academics</div>
+
+      <button class="std-nav-item" [class.active]="currentView === 'exams'" (click)="setView('exams')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        My Exams
+      </button>
+
+      <button class="std-nav-item" [class.active]="currentView === 'attendance'" (click)="setView('attendance')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Attendance
+      </button>
+
+      <div class="std-nav-label">Library</div>
+
+      <button class="std-nav-item" [class.active]="currentView === 'elibrary'" (click)="setView('elibrary')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        eLibrary
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main class="std-main">
+
+    <!-- ── DASHBOARD VIEW ── -->
+    @if (currentView === 'dashboard') {
+      <div class="std-view">
+        <div class="std-view-header">
+          <div>
+            <h1>Student Dashboard</h1>
+            <p>Welcome back! Here's your academic overview.</p>
+          </div>
+          <div class="std-avatar">S</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="std-stats-row">
+          <div class="std-stat stat-blue">
+            <div class="std-stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="std-stat-val">{{ exams.length }}</div>
+              <div class="std-stat-lbl">Upcoming Exams</div>
+            </div>
+          </div>
+          <div class="std-stat stat-green">
+            <div class="std-stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="std-stat-val">{{ getAttendancePercent() }}%</div>
+              <div class="std-stat-lbl">Attendance Rate</div>
+            </div>
+          </div>
+          <div class="std-stat stat-amber">
+            <div class="std-stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="std-stat-val">{{ books.length }}</div>
+              <div class="std-stat-lbl">Books Available</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action Cards -->
+        <h2 class="std-section-title">Quick Access</h2>
+        <div class="std-nav-grid">
+          <button class="std-nav-card std-nc-blue" (click)="setView('exams')">
+            <div class="std-nc-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div class="std-nc-text">
+              <h3>My Exams</h3>
+              <p>View all upcoming scheduled exams</p>
+            </div>
+            <svg class="std-nc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+
+          <button class="std-nav-card std-nc-green" (click)="setView('attendance')">
+            <div class="std-nc-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="std-nc-text">
+              <h3>Attendance</h3>
+              <p>Check your attendance record & percentage</p>
+            </div>
+            <svg class="std-nc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+
+          <button class="std-nav-card std-nc-amber" (click)="setView('elibrary')">
+            <div class="std-nc-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div class="std-nc-text">
+              <h3>eLibrary</h3>
+              <p>Browse and read available digital books</p>
+            </div>
+            <svg class="std-nc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- ── EXAMS VIEW ── -->
+    @if (currentView === 'exams') {
+      <div class="std-view">
+        <div class="std-view-header">
+          <button class="std-back-btn" (click)="setView('dashboard')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <div>
+            <h1>My Upcoming Exams</h1>
+            <p>{{ exams.length }} exam(s) scheduled</p>
+          </div>
+        </div>
+        @if (examsError) {
+          <div class="std-error-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            {{ examsErrorMsg }}
+          </div>
+        }
+        <div class="std-card std-table-card">
+          <table class="std-table">
+            <thead>
+              <tr><th>Subject</th><th>Title</th><th>Date</th><th>Total Marks</th></tr>
+            </thead>
+            <tbody>
+              @for (exam of exams; track exam.id) {
+                <tr>
+                  <td><span class="std-chip std-chip-blue">{{ exam.subject }}</span></td>
+                  <td class="std-td-bold">{{ exam.title }}</td>
+                  <td>
+                    <div class="std-date-cell">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                      {{ exam.examDate }}
+                    </div>
+                  </td>
+                  <td><span class="std-chip std-chip-amber">{{ exam.totalMarks }}</span></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="4"><div class="std-empty">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <p>No exams scheduled.</p>
+                </div></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- ── ATTENDANCE VIEW ── -->
+    @if (currentView === 'attendance') {
+      <div class="std-view">
+        <div class="std-view-header">
+          <button class="std-back-btn" (click)="setView('dashboard')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <div>
+            <h1>My Attendance</h1>
+            <p>{{ getPresentCount() }} present out of {{ attendanceRecords.length }} classes</p>
+          </div>
+          <div class="std-attendance-pill">{{ getAttendancePercent() }}%</div>
+        </div>
+
+        @if (attendanceError) {
+          <div class="std-error-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            {{ attendanceErrorMsg }}
+          </div>
+        }
+        <!-- Progress Bar -->
+        <div class="std-card std-progress-card">
+          <div class="std-progress-info">
+            <span>Attendance Rate</span>
+            <span class="std-progress-pct">{{ getAttendancePercent() }}%</span>
+          </div>
+          <div class="std-progress-bar">
+            <div class="std-progress-fill" [style.width]="getAttendancePercent() + '%'"></div>
+          </div>
+          <div class="std-progress-legend">
+            <span class="std-legend-present">● Present: {{ getPresentCount() }}</span>
+            <span class="std-legend-absent">● Absent: {{ attendanceRecords.length - getPresentCount() }}</span>
+          </div>
+        </div>
+
+        <div class="std-card std-table-card" style="margin-top: 16px;">
+          <table class="std-table">
+            <thead>
+              <tr><th>Date</th><th>Status</th><th>Teacher ID</th></tr>
+            </thead>
+            <tbody>
+              @for (record of attendanceRecords; track record.id) {
+                <tr>
+                  <td class="std-td-muted">{{ record.date }}</td>
+                  <td>
+                    <span [class]="record.present ? 'std-status-present' : 'std-status-absent'">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        @if (record.present) {<polyline points="20 6 9 17 4 12"/>}
+                        @else {<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>}
+                      </svg>
+                      {{ record.present ? 'Present' : 'Absent' }}
+                    </span>
+                  </td>
+                  <td><code class="std-code">{{ record.teacher?.id }}</code></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3"><div class="std-empty">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  <p>No attendance records found.</p>
+                </div></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- ── ELIBRARY VIEW ── -->
+    @if (currentView === 'elibrary') {
+      <div class="std-view">
+        <div class="std-view-header">
+          <button class="std-back-btn" (click)="setView('dashboard')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <div>
+            <h1>eLibrary</h1>
+            <p>{{ books.length }} book(s) available</p>
+          </div>
+        </div>
+        @if (booksError) {
+          <div class="std-error-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            {{ booksErrorMsg }}
+          </div>
+        }
+        <div class="std-card std-table-card">
+          <table class="std-table">
+            <thead>
+              <tr><th>#</th><th>Title</th><th>Author</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              @for (book of books; track book.id; let i = $index) {
+                <tr>
+                  <td class="std-td-muted">{{ i + 1 }}</td>
+                  <td>
+                    <div class="std-book-cell">
+                      <div class="std-book-icon">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                      </div>
+                      <span class="std-td-bold">{{ book.title }}</span>
+                    </div>
+                  </td>
+                  <td class="std-td-muted">{{ book.author }}</td>
+                  <td>
+                    <a [href]="book.url" target="_blank" class="std-btn-read">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      Read Book
+                    </a>
+                  </td>
+                </tr>
+              } @empty {
+                <tr><td colspan="4"><div class="std-empty">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <p>No books available in the eLibrary.</p>
+                </div></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+  </main>
+</div>
