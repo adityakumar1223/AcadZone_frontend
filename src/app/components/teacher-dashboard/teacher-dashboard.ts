@@ -127,15 +127,19 @@ export class TeacherDashboardComponent implements OnInit {
   // ─── ATTENDANCE ───
   markAttendance() {
     this.clearAllToasts();
-    const attendancePayload: Attendance = {
+    
+    // NEW: Send a flat JSON object that perfectly matches your backend AttendanceRequestDTO
+    const attendancePayload = {
+      studentId: this.newAttendance.studentId,
+      teacherId: this.newAttendance.teacherId || 1, // Fallback to 1 if missing
       date: this.newAttendance.date,
-      present: this.newAttendance.present,
-      student: { id: this.newAttendance.studentId, name: '', rollNo: '', eLibraryAccess: false, onlineClassInfo: '' },
-      teacher: { id: this.newAttendance.teacherId, name: '', employeeId: '', subjects: [], classInfo: '' }
+      present: this.newAttendance.present
     };
+
     this.teacherService.markAttendance(attendancePayload).subscribe({
       next: () => {
         this.attendanceSuccess = true;
+        // Reset the form
         this.newAttendance = { studentId: null, teacherId: 1, date: '', present: true };
         setTimeout(() => this.attendanceSuccess = false, 3000);
       },
@@ -144,9 +148,12 @@ export class TeacherDashboardComponent implements OnInit {
         if (err.status === 0) {
           this.attendanceErrorMsg = '⚠️ Cannot connect to server. Please make sure the backend is running.';
         } else if (err.status === 404) {
-          this.attendanceErrorMsg = '⚠️ Student ID not found. Make sure this student exists in the system.';
+          this.attendanceErrorMsg = '⚠️ Student or Teacher ID not found in the database.';
+        } else if (err.status === 405) {
+           // Catches the Method Not Allowed GET error just in case
+          this.attendanceErrorMsg = '⚠️ Routing error. Check if your IDs are missing.';
         } else {
-          this.attendanceErrorMsg = '⚠️ Failed to mark attendance. Backend may be offline.';
+          this.attendanceErrorMsg = '⚠️ Failed to mark attendance. Check your backend console for details.';
         }
       }
     });

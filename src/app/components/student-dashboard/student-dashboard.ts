@@ -18,11 +18,26 @@ export class StudentDashboardComponent implements OnInit {
   exams: Exam[] = [];
   books: Book[] = [];
   attendanceRecords: Attendance[] = [];
-  currentStudentId: number = 1;
+  currentStudentId: number = 6;
 
-  // ─── View ───
+  /// ─── View ───
   currentView: string = 'dashboard';
-  setView(view: string) { this.currentView = view; this.clearErrors(); }
+  
+  setView(view: string) { 
+    this.currentView = view; 
+    this.clearErrors(); 
+
+    // NEW: Fire a fresh GET request to the backend based on the tab clicked
+    if (view === 'attendance' || view === 'dashboard') {
+      this.loadAttendance(); // This will hit http://localhost:8080/student/attendance/{id}
+    }
+    if (view === 'exams' || view === 'dashboard') {
+      this.loadExams();
+    }
+    if (view === 'elibrary' || view === 'dashboard') {
+      this.loadBooks();
+    }
+  }
 
   // ─── Error States ───
   examsError = false;

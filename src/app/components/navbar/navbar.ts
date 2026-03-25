@@ -11,9 +11,7 @@ import { Router } from '@angular/router';
         <!-- Brand — div, NOT anchor tag, so no click/navigation -->
         <div class="gm-brand">
           <div class="gm-brand-icon">
-            <svg width="20" height="20" viewBox="0 0 36 36" fill="none">
-              <path d="M10 18C10 13.58 13.58 10 18 10C20.21 10 22.21 10.89 23.66 12.34L20.83 15.17C20.04 14.38 18.56 13.83 18 13.83C15.68 13.83 13.83 15.68 13.83 18C13.83 20.32 15.68 22.17 18 22.17C20.04 22.17 21.42 21.05 21.83 19.5H18V15.83H25.83C25.94 16.37 26 16.93 26 17.5C26 22.19 22.19 26 18 26C13.58 26 10 22.42 10 18Z" fill="#1a73e8"/>
-            </svg>
+            <img src="favicon.jpeg" alt="logo" width="36" height="36" style="border-radius:10px;">
           </div>
           <span class="gm-brand-name">AcadZone</span>
         </div>

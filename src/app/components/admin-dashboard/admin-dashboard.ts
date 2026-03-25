@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin';
 import { Student, Teacher } from '../../models/acadzone.models';
 import { NavbarComponent } from '../navbar/navbar';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -15,12 +16,19 @@ import { NavbarComponent } from '../navbar/navbar';
 })
 export class AdminDashboardComponent implements OnInit {
   adminService = inject(AdminService);
+  authService = inject(AuthService);
 
   students: Student[] = [];
   teachers: Teacher[] = [];
 
   newStudent: Student = { name: '', rollNo: '', eLibraryAccess: false, onlineClassInfo: '' };
   newTeacherForm = { name: '', employeeId: '', subjectsString: '', classInfo: '' };
+
+  // ─── NEW: User Account State ───
+  newUserAccount = { username: '', email: '', password: '', role: 'STUDENT' };
+  accountSuccess = false;
+  accountError = false;
+  accountErrorMsg = '';
 
   // ─── View ───
   currentView: string = 'dashboard';
@@ -44,7 +52,8 @@ export class AdminDashboardComponent implements OnInit {
   clearAllToasts() {
     this.studentSuccess = this.studentError = false;
     this.teacherSuccess = this.teacherError = false;
-    this.studentErrorMsg = this.teacherErrorMsg = '';
+    this.accountSuccess = this.accountError = false; // <-- Add this
+    this.studentErrorMsg = this.teacherErrorMsg = this.accountErrorMsg = ''; // <-- Update this
   }
 
   getELibraryCount(): number {
@@ -84,6 +93,32 @@ export class AdminDashboardComponent implements OnInit {
       }
     });
   }
+
+  // ─── SYSTEM ACCOUNTS ───
+  createUserAccount() {
+    this.clearAllToasts();
+    this.authService.register(this.newUserAccount).subscribe({
+      next: (res) => {
+        this.accountSuccess = true;
+        this.newUserAccount = { username: '', email: '', password: '', role: 'STUDENT' };
+        
+        // Refresh the tables behind the scenes since the backend auto-creates profiles now
+        this.loadStudents(); 
+        this.loadTeachers();
+        
+        setTimeout(() => { 
+          this.accountSuccess = false; 
+          this.setView('dashboard'); 
+        }, 2000);
+      },
+      error: (err) => {
+        this.accountError = true;
+        this.accountErrorMsg = err.error || '⚠️ Failed to create user account. Email or Username may already exist.';
+      }
+    });
+  }
+
+  
 
   addStudent() {
     this.clearAllToasts();

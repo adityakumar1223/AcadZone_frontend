@@ -9,8 +9,8 @@ export class TeacherService {
   private baseUrl = 'http://localhost:8080/teacher';
 
   // --- Attendance ---
-  markAttendance(attendance: Attendance): Observable<Attendance> {
-    return this.http.post<Attendance>(`${this.baseUrl}/attendance`, attendance);
+  markAttendance(attendancePayload: any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/attendance`, attendancePayload);
   }
 
   getAttendanceByTeacher(teacherId: number): Observable<Attendance[]> {
